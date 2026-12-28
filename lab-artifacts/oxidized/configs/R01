@@ -1,5 +1,5 @@
-! SIMULATION ONLY — not collected from a live device.
-! BLACKROUTE Oxidized rollback exercise — R01 baseline.
+! SIMULATION ONLY — intentionally broken configuration.
+! BLACKROUTE Oxidized rollback exercise — simulated bad change.
 hostname R01
 no ip domain-lookup
 !
@@ -9,7 +9,7 @@ interface GigabitEthernet0/0
  no shutdown
 !
 ip access-list standard OXIDIZED-SSH
- permit host 172.30.40.2
+ permit host 172.30.40.99
  deny any log
 !
 ip domain-name blackroute.lab
