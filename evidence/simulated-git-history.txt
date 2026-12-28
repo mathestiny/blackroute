@@ -1,0 +1,36 @@
+BLACKROUTE — SYNTHETIC GIT HISTORY
+==================================
+Evidence class: SIMULATED / SYNTHETIC
+Repository path shown: /var/lib/oxidized/configs
+No actual local or remote Git repository was operated for this transcript.
+
+$ git log --graph --decorate --oneline --all
+* c0ffee2 (HEAD -> main, origin/main) R01: restore known-good SSH ACL [SYNTHETIC]
+* badd00d R01: introduce incorrect SSH ACL [SYNTHETIC]
+* 7ac31d2 R01: baseline configuration [SYNTHETIC]
+
+The abbreviated object IDs above are illustrative labels, not verified
+Git object IDs from a real Oxidized repository.
+
+$ git diff 7ac31d2 badd00d -- R01
+diff --git a/R01 b/R01
+index 1111111..2222222 100644
+--- a/R01
++++ b/R01
+@@ -1,5 +1,5 @@
+ hostname R01
+ ip access-list standard OXIDIZED-SSH
+- permit host 172.30.40.2
++ permit host 172.30.40.99
+  deny any log
+ line vty 0 4
+  login local
+
+$ git diff 7ac31d2 c0ffee2 -- R01
+(no output)
+
+Interpretation:
+- The synthetic fault revision changes the permitted SSH source address.
+- The synthetic recovery revision restores the baseline content.
+- An empty diff between baseline and recovery means the file contents match.
+- A real Git repository must be inspected to obtain genuine commit IDs and diffs.
