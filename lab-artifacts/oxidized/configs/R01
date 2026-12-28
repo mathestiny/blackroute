@@ -1,5 +1,5 @@
-! SIMULATION ONLY — restored configuration; no live device interaction occurred.
-! BLACKROUTE Oxidized rollback exercise — recovery snapshot.
+! SIMULATION ONLY - restored configuration; no live device interaction occurred.
+! BLACKROUTE Oxidized rollback exercise - recovery snapshot.
 hostname R01
 no ip domain-lookup
 !
