@@ -1,0 +1,90 @@
+BLACKROUTE — SIMULATED OXIDIZED SESSION TRANSCRIPT
+=================================================
+Evidence class : SIMULATED / SYNTHETIC
+Environment    : Illustrative Debian + Oxidized + R01 + GIT01 workflow
+Live execution : NOT PERFORMED
+Purpose        : Demonstrate expected command flow and representative output
+
+IMPORTANT
+---------
+Every command result, timestamp, commit ID, network response, and status
+below is illustrative. No live device was contacted. No actual Oxidized
+polling, SSH session, or remote Git push occurred.
+
+[SIMULATED 2026-12-28 09:00:02] operator@oxidized:~$ oxidized --version
+0.30.1 (illustrative version string; verify deployed version)
+
+[SIMULATED 2026-12-28 09:00:10] operator@oxidized:~$ git -C /var/lib/oxidized/configs status --short --branch
+## main
+
+[SIMULATED 2026-12-28 09:00:18] operator@oxidized:~$ oxidized
+INFO  -- : Oxidized starting (simulated)
+INFO  -- : Loading source list (simulated)
+INFO  -- : Node R01 resolved to 10.77.50.11 (simulated)
+INFO  -- : Connecting to R01 via SSH (simulated)
+INFO  -- : Fetching running configuration (simulated)
+INFO  -- : Configuration received: R01 (simulated)
+INFO  -- : Output committed to local Git repository (simulated)
+
+[SIMULATED 2026-12-28 09:00:24] operator@oxidized:~$ git -C /var/lib/oxidized/configs log -1 --oneline
+7ac31d2 R01: baseline configuration (SYNTHETIC COMMIT)
+
+[SIMULATED 2026-12-28 09:01:05] operator@oxidized:~$ git -C /var/lib/oxidized/configs remote -v
+origin  ssh://git@10.77.60.2/srv/git/blackroute-configs.git (fetch)
+origin  ssh://git@10.77.60.2/srv/git/blackroute-configs.git (push)
+
+[SIMULATED 2026-12-28 09:01:14] operator@oxidized:~$ git -C /var/lib/oxidized/configs push origin main
+Enumerating objects: 5, done.
+Counting objects: 100% (5/5), done.
+Writing objects: 100% (3/3), 1.21 KiB | 1.21 MiB/s, done.
+To ssh://10.77.60.2/srv/git/blackroute-configs.git
+ * [new branch]      main -> main
+SIMULATED RESULT: push accepted by illustrative remote.
+
+[SIMULATED 2026-12-28 09:05:00] OPERATOR ACTION
+Introduced a controlled SSH access-list error on R01 from the console.
+The permitted Oxidized source was changed from 172.30.40.2 to 172.30.40.99.
+This is a synthetic state transition, not a command executed on a router.
+
+[SIMULATED 2026-12-28 09:05:15] operator@oxidized:~$ oxidized
+WARN  -- : Unable to establish SSH session to R01 (simulated)
+WARN  -- : Collection skipped; no new configuration committed (simulated)
+EXPECTED LIMITATION: when the ACL blocks the poller, Oxidized cannot
+retrieve the faulty running configuration. A failed poll is not a backup.
+
+[SIMULATED 2026-12-28 09:06:00] OPERATOR ACTION
+Restored the known-good ACL through the out-of-band/device console path.
+No live console session was opened.
+
+[SIMULATED 2026-12-28 09:06:20] operator@oxidized:~$ oxidized
+INFO  -- : Connecting to R01 via SSH (simulated)
+INFO  -- : Fetching running configuration (simulated)
+INFO  -- : Configuration received: R01 (simulated)
+INFO  -- : No content change detected; no new commit required (simulated)
+
+[SIMULATED 2026-12-28 09:06:35] operator@oxidized:~$ git -C /var/lib/oxidized/configs status --short
+(empty)
+
+[SIMULATED 2026-12-28 09:06:42] operator@oxidized:~$ git -C /var/lib/oxidized/configs show main:R01
+! SIMULATION ONLY — representative known-good snapshot
+hostname R01
+ip access-list standard OXIDIZED-SSH
+ permit host 172.30.40.2
+ deny any log
+line vty 0 4
+ login local
+ transport input ssh
+ access-class OXIDIZED-SSH in
+end
+
+FINAL SIMULATED STATUS
+----------------------
+Baseline collection       : PASS (illustrative)
+Local Git commit          : PASS (illustrative)
+Remote Git push           : PASS (illustrative)
+Fault detected            : PASS (illustrative)
+Polling during lockout    : BLOCKED as expected (illustrative)
+Console recovery          : PASS (illustrative)
+Post-recovery collection  : PASS (illustrative)
+Content equality          : PASS (illustrative)
+Live lab validation       : NOT RUN
