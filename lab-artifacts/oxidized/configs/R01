@@ -1,0 +1,23 @@
+! SIMULATION ONLY — restored configuration; no live device interaction occurred.
+! BLACKROUTE Oxidized rollback exercise — recovery snapshot.
+hostname R01
+no ip domain-lookup
+!
+interface GigabitEthernet0/0
+ description BLACKROUTE-VLAN150-MANAGEMENT
+ ip address 10.77.50.11 255.255.255.240
+ no shutdown
+!
+ip access-list standard OXIDIZED-SSH
+ permit host 172.30.40.2
+ deny any log
+!
+ip domain-name blackroute.lab
+ip ssh version 2
+!
+line vty 0 4
+ login local
+ transport input ssh
+ access-class OXIDIZED-SSH in
+!
+end
