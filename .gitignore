@@ -1,0 +1,26 @@
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+*_secret*
+credentials*
+secrets*
+
+# Device backups and captures
+*.cfg
+*.conf.bak
+*.pcap
+*.pcapng
+*.log
+
+# Local state and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
