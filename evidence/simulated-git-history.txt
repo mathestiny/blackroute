@@ -1,4 +1,4 @@
-BLACKROUTE — SYNTHETIC GIT HISTORY
+BLACKROUTE - SYNTHETIC GIT HISTORY
 ==================================
 Evidence class: SIMULATED / SYNTHETIC
 Repository path shown: /var/lib/oxidized/configs

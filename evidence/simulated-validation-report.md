@@ -1,6 +1,6 @@
-# BLACKROUTE — Oxidized/Git rollback validation report
+# BLACKROUTE - Oxidized/Git rollback validation report
 
-<badge>SIMULATED EVIDENCE — NOT A LIVE TEST</badge>
+<badge>SIMULATED EVIDENCE - NOT A LIVE TEST</badge>
 
 ## 1. Scope
 
@@ -30,13 +30,13 @@ The existing repository exercise also contains a separate illustrative fault-sta
 
 | Test | Expected outcome | Demonstration status |
 |---|---|---|
-| Oxidized SSH collection to R01 | Successful configuration retrieval | PASS — simulated |
-| Local Git snapshot | New baseline commit exists | PASS — simulated |
-| Push to GIT01 | Remote branch receives commit | PASS — simulated |
-| ACL blocks Oxidized | SSH collection fails | PASS — simulated |
-| Recovery via console | Known-good ACL restored | PASS — simulated |
-| Post-recovery collection | R01 config retrieved | PASS — simulated |
-| Config comparison | Recovered content equals baseline | PASS — simulated |
+| Oxidized SSH collection to R01 | Successful configuration retrieval | PASS - simulated |
+| Local Git snapshot | New baseline commit exists | PASS - simulated |
+| Push to GIT01 | Remote branch receives commit | PASS - simulated |
+| ACL blocks Oxidized | SSH collection fails | PASS - simulated |
+| Recovery via console | Known-good ACL restored | PASS - simulated |
+| Post-recovery collection | R01 config retrieved | PASS - simulated |
+| Config comparison | Recovered content equals baseline | PASS - simulated |
 | Real device execution | Requires PNETLab run | NOT TESTED |
 
 ## 4. Important Git behavior

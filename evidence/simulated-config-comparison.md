@@ -1,4 +1,4 @@
-# R01 configuration comparison — simulated
+# R01 configuration comparison - simulated
 
 **Classification:** Synthetic teaching artifact. Not captured from a live router.
 

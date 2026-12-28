@@ -68,14 +68,14 @@ See [routing design](docs/04-routing-design.md) before deploying.
 
 ## Repository map
 
-- `docker/` — Compose deployment example.
-- `oxidized/` — sanitized application configuration example.
-- `debian/` — host routing and firewall reference.
-- `git/` — GIT01 network example and repository setup.
-- `opnsense/` — routing and firewall policy.
-- `docs/` — design, deployment, and security notes.
-- `tests/` — verification and recovery procedures.
-- `diagrams/` — topology diagram assets.
+- `docker/` - Compose deployment example.
+- `oxidized/` - sanitized application configuration example.
+- `debian/` - host routing and firewall reference.
+- `git/` - GIT01 network example and repository setup.
+- `opnsense/` - routing and firewall policy.
+- `docs/` - design, deployment, and security notes.
+- `tests/` - verification and recovery procedures.
+- `diagrams/` - topology diagram assets.
 
 ## Deployment sequence
 
