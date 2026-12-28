@@ -1,0 +1,41 @@
+# Sanitized Oxidized configuration reference.
+# Validate every option against the exact Oxidized image/version in use.
+#
+# Do not put credentials in this file. Configure secrets using the supported
+# mechanism for the selected release and verify that the container can read them.
+
+username: CHANGE_ME
+password: CHANGE_ME
+model: ios
+resolve_dns: false
+interval: 3600
+use_syslog: false
+debug: false
+threads: obtain
+timeout: 20
+retries: 3
+prompt: !ruby/regexp /^([w.@()-]+[#>]s?)$/
+
+# Example source: adapt to the source backend supported by your Oxidized release.
+source:
+  default: csv
+  csv:
+    file: /root/.config/oxidized/router.db
+    delimiter: !ruby/regexp /:/
+    map:
+      name: 0
+      model: 1
+      username: 2
+      password: 3
+    gpg: false
+
+# Local Git output is not the same as a remote push to GIT01.
+output:
+  default: git
+  git:
+    user: Oxidized
+    email: oxidized@example.invalid
+    repo: /root/.config/oxidized/configs.git
+    single_repo: true
+
+# Review model, source, output, and credential handling for the installed release.
