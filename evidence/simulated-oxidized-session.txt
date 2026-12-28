@@ -1,4 +1,4 @@
-BLACKROUTE — SIMULATED OXIDIZED SESSION TRANSCRIPT
+BLACKROUTE - SIMULATED OXIDIZED SESSION TRANSCRIPT
 =================================================
 Evidence class : SIMULATED / SYNTHETIC
 Environment    : Illustrative Debian + Oxidized + R01 + GIT01 workflow
@@ -66,7 +66,7 @@ INFO  -- : No content change detected; no new commit required (simulated)
 (empty)
 
 [SIMULATED 2026-12-28 09:06:42] operator@oxidized:~$ git -C /var/lib/oxidized/configs show main:R01
-! SIMULATION ONLY — representative known-good snapshot
+! SIMULATION ONLY - representative known-good snapshot
 hostname R01
 ip access-list standard OXIDIZED-SSH
  permit host 172.30.40.2
