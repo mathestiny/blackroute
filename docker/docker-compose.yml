@@ -1,0 +1,28 @@
+services:
+  oxidized:
+    # Set OXIDIZED_IMAGE to a verified, pinned image tag or digest in .env.
+    image: ${OXIDIZED_IMAGE:?Set OXIDIZED_IMAGE to a verified pinned image}
+    container_name: oxidized
+    restart: unless-stopped
+    networks:
+      oxidized_net:
+        ipv4_address: 172.30.40.2
+    volumes:
+      - oxidized_data:/root/.config/oxidized
+    # Add only the ports required for the management UI, if enabled.
+    # Do not publish the web UI on all interfaces without an access policy.
+
+networks:
+  oxidized_net:
+    name: oxidized_net
+    driver: bridge
+    driver_opts:
+      com.docker.network.bridge.name: br-oxidized
+      com.docker.network.bridge.enable_ip_masquerade: "false"
+    ipam:
+      config:
+        - subnet: 172.30.40.0/28
+          gateway: 172.30.40.1
+
+volumes:
+  oxidized_data:
